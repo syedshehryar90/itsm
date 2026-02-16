@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Problem Management</h2>
+<form method="post" class="grid-form">
+  <label>Title <input name="title" required /></label>
+  <label>Impact <input name="impact" value="medium" /></label>
+  <label>Status <input name="status" value="investigating" /></label>
+  <label class="full">Root Cause <textarea name="root_cause"></textarea></label>
+  <button type="submit">Save Problem</button>
+</form>
+<table>
+  <thead><tr><th>Title</th><th>Impact</th><th>Status</th><th>Root Cause</th></tr></thead>
+  <tbody>
+  {% for problem in problems %}
+    <tr><td>{{ problem.title }}</td><td>{{ problem.impact }}</td><td>{{ problem.status }}</td><td>{{ problem.root_cause or '-' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

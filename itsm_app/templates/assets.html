@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Asset Management</h2>
+<form method="post" class="grid-form">
+  <label>Name <input name="name" required /></label>
+  <label>Type <input name="asset_type" required /></label>
+  <label>Owner <input name="owner" /></label>
+  <label>Status <input name="status" value="in_use" /></label>
+  <label>Serial Number <input name="serial_number" required /></label>
+  <button type="submit">Add Asset</button>
+</form>
+<table>
+  <thead><tr><th>Name</th><th>Type</th><th>Owner</th><th>Status</th><th>Serial</th></tr></thead>
+  <tbody>
+    {% for asset in assets %}
+      <tr><td>{{ asset.name }}</td><td>{{ asset.asset_type }}</td><td>{{ asset.owner or '-' }}</td><td>{{ asset.status }}</td><td>{{ asset.serial_number }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Knowledge Base</h2>
+{% if current_user.role in ['admin', 'agent'] %}
+<form method="post" class="grid-form">
+  <label>Title <input name="title" required /></label>
+  <label>Category <input name="category" value="General" /></label>
+  <label class="full">Content <textarea name="content" required></textarea></label>
+  <button type="submit">Publish</button>
+</form>
+{% endif %}
+<div class="cards">
+{% for article in articles %}
+  <article class="card text">
+    <h3>{{ article.title }}</h3>
+    <small>{{ article.category }} · by {{ article.author.name }}</small>
+    <p>{{ article.content }}</p>
+  </article>
+{% endfor %}
+</div>
+{% endblock %}

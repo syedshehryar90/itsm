@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Change Management</h2>
+<form method="post" class="grid-form">
+  <label>Title <input name="title" required /></label>
+  <label>Risk <input name="risk" value="medium" /></label>
+  <label>Status <input name="status" value="awaiting_approval" /></label>
+  <label class="full">Implementation Plan <textarea name="implementation_plan" required></textarea></label>
+  <label class="full">Backout Plan <textarea name="backout_plan" required></textarea></label>
+  <button type="submit">Save Change</button>
+</form>
+<table>
+  <thead><tr><th>Title</th><th>Risk</th><th>Status</th><th>Approver</th></tr></thead>
+  <tbody>
+  {% for change in changes %}
+    <tr><td>{{ change.title }}</td><td>{{ change.risk }}</td><td>{{ change.status }}</td><td>{{ change.approver.name if change.approver else '-' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
