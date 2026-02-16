@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Incident & Service Tickets</h2>
+<form method="post" class="grid-form">
+  <label>Subject <input name="subject" required /></label>
+  <label>Category <input name="category" value="General" /></label>
+  <label>Priority
+    <select name="priority">
+      {% for p in priorities %}
+      <option value="{{ p.value }}">{{ p.value }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="full">Description <textarea name="description" required></textarea></label>
+  <button type="submit">Create Ticket</button>
+</form>
+
+<table>
+  <thead><tr><th>ID</th><th>Subject</th><th>Status</th><th>Priority</th><th>Requester</th><th>Assignee</th><th>SLA</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for ticket in tickets %}
+    <tr>
+      <td>#{{ ticket.id }}</td>
+      <td>{{ ticket.subject }}</td>
+      <td>{{ ticket.status }}</td>
+      <td>{{ ticket.priority }}</td>
+      <td>{{ ticket.requester.name }}</td>
+      <td>{{ ticket.assignee.name if ticket.assignee else '-' }}</td>
+      <td>{{ ticket.due_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>
+        <form method="post" action="{{ url_for('update_ticket', ticket_id=ticket.id) }}" class="inline-form">
+          {% if current_user.role in [roles.ADMIN.value, roles.AGENT.value] %}
+          <select name="status">
+            {% for s in statuses %}
+            <option value="{{ s.value }}" {% if ticket.status == s.value %}selected{% endif %}>{{ s.value }}</option>
+            {% endfor %}
+          </select>
+          <select name="assignee_id">
+            <option value="">Unassigned</option>
+            {% for agent in agents %}
+            <option value="{{ agent.id }}" {% if ticket.assignee_id == agent.id %}selected{% endif %}>{{ agent.name }}</option>
+            {% endfor %}
+          </select>
+          {% endif %}
+          <input name="comment" placeholder="Add note" />
+          <button type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+    {% if ticket.comments %}
+      <tr>
+        <td colspan="8">
+          <strong>Notes:</strong>
+          <ul>
+            {% for comment in ticket.comments %}
+              <li>{{ comment.author.name }}: {{ comment.body }}</li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    {% endif %}
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
